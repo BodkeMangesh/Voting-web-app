@@ -1,0 +1,115 @@
+<!-- public/admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  
+  <style>
+  </style>
+  <script>
+      // Check if user is admin
+      if (localStorage.getItem("isAdmin") !== "true") {
+      alert("Access Denied! Redirecting to Home...");
+      window.location.href = "index.html";
+        }
+   </script>
+   <h1>Welcome to the Admin Dashboard</h1>
+   <button oneclick="logout()">Logout</button>
+  <script>
+    function logout() {
+      localStorage.removeItem("isAdmin");
+      window.location.href = "admin-login.html";
+    }
+  </script>
+  <style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1590608897129-79fdb5a4a3f3');
+      background-size: cover;
+      background-position: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }   
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white/90 p-4 shadow-md flex justify-between items-center">
+    <div class="text-xl font-bold">Voting App</div>
+    <div class="space-x-6 text-blue-600 text-lg">
+      <a href="index.html"><i class="fas fa-user-plus"></i> Register</a>
+      <a href="vote.html"><i class="fas fa-vote-yea"></i> Vote</a>
+      <a href="search.html"><i class="fas fa-search"></i> Search</a>
+      <a href="admin.html"><i class="fas fa-chart-bar"></i> Admin</a>
+    </div>
+  </nav>
+
+  <!-- Admin Summary -->
+  <div class="max-w-4xl mx-auto mt-10 grid grid-cols-2 gap-6">
+    <div class="card">
+      <h3 class="text-lg font-bold mb-2">Total Voters</h3>
+      <p id="totalVoters">--</p>
+    </div>
+    <div class="card">
+      <h3 class="text-lg font-bold mb-2">Senior Citizens</h3>
+      <p id="seniors">--</p>
+    </div>
+    <div class="card">
+      <h3 class="text-lg font-bold mb-2">Eligible Voters</h3>
+      <p id="eligible">--</p>
+    </div>
+    <div class="card">
+      <h3 class="text-lg font-bold mb-2">District-wise Count</h3>
+      <ul id="districts" class="list-disc ml-4 text-sm"></ul>
+    </div>
+  </div>
+
+  <script>
+    
+    // Check if user is admin
+  if (localStorage.getItem("isAdmin") !== "true") {
+    alert("Access Denied! Redirecting to Home...");
+    window.location.href = "index.html";
+  }
+
+
+     // Dummy data
+    const data = {
+      totalVoters: 1500,
+      seniors: 300,
+      eligible: 1200,
+      districts: {
+        "District A": 500,
+        "District B": 400,
+        "District C": 600
+      }
+    };
+
+    document.getElementById('totalVoters').innerText = data.totalVoters;
+    document.getElementById('seniors').innerText = data.seniors;
+    document.getElementById('eligible').innerText = data.eligible;
+
+    const districtsList = document.getElementById('districts');
+    for (const [district, count] of Object.entries(data.districts)) {
+      const listItem = document.createElement('li');
+      listItem.innerText = `${district}: ${count}`;
+      districtsList.appendChild(listItem);
+    }
+  </script>
+</body>
+</html>
+    

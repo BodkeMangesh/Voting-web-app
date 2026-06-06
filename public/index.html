@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voting App - Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1581093588401-5fe99f68f3e7');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .form-bg {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+  <!-- 🔷 Navbar -->
+  <nav class="bg-white/90 p-4 shadow-md flex justify-between items-center">
+    <div class="text-xl font-bold">Voting App</div>
+    <div class="space-x-6 text-blue-600 text-lg">
+      <a href="index.html" class="hover:text-blue-800"><i class="fas fa-user-plus"></i> Register</a>
+      <a href="vote.html" class="hover:text-blue-800"><i class="fas fa-vote-yea"></i> Vote</a>
+      <a href="search.html" class="hover:text-blue-800"><i class="fas fa-search"></i> Search</a>
+      <a href="admin.html" class="hover:text-blue-800"><i class="fas fa-chart-bar"></i> Admin</a>
+      <a href="feedback.html" class="hover:text-blue-800"><i class="fas fa-comments"></i> Feedback</a>
+
+    </div>
+    <div class="text-blue-600 text-lg">
+      <a href="login.html" class="hover:text-blue-800"><i class="fas fa-sign-in-alt"></i> Login</a>
+    </div>
+</nav>
+  <!-- 📝 Registration Form -->
+  <div class="max-w-2xl mx-auto mt-10 p-8 form-bg">
+    <h2 class="text-2xl font-semibold mb-6 text-center">Voter Registration</h2>
+    <form id="voterForm" class="space-y-4">
+        <form action="register-success.html" method="POST" class="space-y-4">
+      <input name="name" placeholder="Name" class="w-full p-2 border rounded" required />
+      <input name="surname" placeholder="Surname" class="w-full p-2 border rounded" />
+      <input name="age" type="number" placeholder="Age" class="w-full p-2 border rounded" required />
+      <input name="gender" placeholder="Gender" class="w-full p-2 border rounded" />
+      <input name="district" placeholder="District" class="w-full p-2 border rounded" />
+      <input name="aadhaar" placeholder="Aadhaar Number (12 digits)" class="w-full p-2 border rounded" />
+      <input name="mobile" placeholder="Mobile Number" class="w-full p-2 border rounded" />
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
+        Register
+      </button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+    <!-- your content here -->
+ <script>
+    document.getElementById('voterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("Registration successful! Redirecting to success page.");
+      window.location.href = "registration-success.html";
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-white/90 p-4 mt-10">
+    <div class="text-center">
+      <p class="text-sm text-gray-600">© 2025 Voting App. All rights reserved.</p>
+      <a href="index.html" class="active"> Home</a> |
+      <a href="contact.html"> Contact</a> |
+      <a href="feedback.html"> Feedback</a> |
+      <a href="login.html"> Login</a>
+    </div>
+  </footer> 
+
+</body>
+</html>
+
+</body>
+</html>

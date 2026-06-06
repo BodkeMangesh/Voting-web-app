@@ -1,0 +1,59 @@
+<!-- public/vote.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vote Now</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1581092335256-87add2b64438');
+      background-size: cover;
+      background-position: center;
+    }
+    .form-bg {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white/90 p-4 shadow-md flex justify-between items-center">
+    <div class="text-xl font-bold">Voting App</div>
+    <div class="space-x-6 text-blue-600 text-lg">
+      <a href="index.html"><i class="fas fa-user-plus"></i> Register</a>
+      <a href="vote.html"><i class="fas fa-vote-yea"></i> Vote</a>
+      <a href="search.html"><i class="fas fa-search"></i> Search</a>
+      <a href="admin.html"><i class="fas fa-chart-bar"></i> Admin</a>
+    </div>
+  </nav>
+
+  <!-- Voting Form -->
+  <div class="max-w-xl mx-auto mt-10 p-8 form-bg">
+    <h2 class="text-2xl font-semibold mb-6 text-center">Cast Your Vote</h2>
+    <form id="voteForm" class="space-y-4">
+      <input name="voterId" placeholder="Enter Voter ID" class="w-full p-2 border rounded" required />
+      <select name="candidate" class="w-full p-2 border rounded">
+        <option value="">Select Candidate</option>
+        <option value="Candidate A">Candidate A</option>
+        <option value="Candidate B">Candidate B</option>
+        <option value="Candidate C">Candidate C</option>
+      </select>
+      <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded">
+        Submit Vote
+      </button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('voteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("Vote submitted (functionality to be added in backend)");
+    });
+  </script>
+</body>
+</html>

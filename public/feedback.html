@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback - Voting App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="contact.html">📞 Contact</a></li>
+      <li><a href="feedback.html">📝 Feedback</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="contact-container">
+    <h2>Give Your Feedback</h2>
+    <form id="feedbackForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Feedback" rows="5" required></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+    <p id="status"></p>
+  </div>
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+        }
+        nav {
+        background-color: #333;
+        color: white;
+        padding: 10px;
+        }
+        nav ul {
+        list-style-type: none;
+        padding: 0;
+        }
+        nav ul li {
+        display: inline;
+        margin-right: 15px;
+        }
+        nav ul li a {
+        color: white;
+        text-decoration: none;
+        }
+        .contact-container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .contact-container h2 {
+        text-align: center;
+        }
+        .contact-container form input,
+        .contact-container form textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        }
+        .contact-container form button {
+        width: 100%;
+        padding: 10px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        }
+        .contact-container form button:hover {
+        background-color: #218838;
+        }   
+        #status {
+        text-align: center;
+        margin-top: 20px;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" /> 
+    <style>
+        body {
+            background-image: url('https://images.unsplash.com/photo-1590608897129-79fdb5a4a3f3');
+            background-size: cover;
+            background-position: center;
+        }
+        .contact-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .contact-container h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .contact-container form input,
+        .contact-container form textarea {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+        }   
+        .contact-container form button {
+            padding: 0.75rem;
+            background: #35424a;
+            color: #ffffff;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+        .contact-container form button:hover {
+            background: #45a049;
+        }
+        #status {
+            margin-top: 1rem;
+            color: green;
+        }
+    </style>
+  <script>
+    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+      };
+
+      const res = await fetch("/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      document.getElementById("status").innerText = result.message;
+      document.getElementById("feedbackForm").reset();
+    });
+  </script>
+
+</body>
+</html>
