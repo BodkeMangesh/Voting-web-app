@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Registration Successful</title>
   <link rel="stylesheet" href="styles.css"/>
+  <script defer src="script.js"></script>
   <style>
     body {
       background: linear-gradient(to right, #d4fc79, #96e6a1);
@@ -82,18 +83,24 @@
     }
   </style>
 </head>
-<body>
-  <div class="success-container">
-    <div class="checkmark"></div>
-    <h1>Registration Successful!</h1>
-    <p>You have successfully registered. Thank you!</p>
-    <a href="login.html" class="btn">Go to Login</a>
-    <a href="index.html" class="btn">Return to Home</a>
-  </div>
-
-  <audio autoplay>
-    <source src="C:\Users\Mangesh\Downloads\mixkit-success-software-tone-2865.wav" type="audio/mpeg">
-    Your browser does not support the audio element.
-  </audio>
+<body class="page">
+  <main class="container">
+    <section class="section">
+      <div class="form-card" style="text-align: center; padding: 3rem;">
+        <div class="icon" style="margin: 0 auto 1.5rem; width: 96px; height: 96px; border-radius: 50%; background: rgba(16, 185, 129, 0.12); display: grid; place-items: center; font-size: 2.5rem; color: #047857;">
+          ✓
+        </div>
+        <h1 class="section-title">Registration completed</h1>
+        <p class="small-text">Your voter registration is confirmed. Use the Voter ID below when casting your ballot.</p>
+        <div class="message success" style="margin-top: 1rem;">
+          <strong>Voter ID:</strong> <span id="registeredId">Loading…</span>
+        </div>
+        <div class="hero-actions" style="justify-content: center; margin-top: 1.5rem;">
+          <a class="btn-primary" href="vote.html">Go to Vote</a>
+          <a class="btn-secondary" href="index.html">Return Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

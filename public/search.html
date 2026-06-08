@@ -1,56 +1,52 @@
-<!-- public/search.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Search Voter</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <style>
-    body {
-      background-image: url('https://images.unsplash.com/photo-1581167761301-1c9bb7b6340e');
-      background-size: cover;
-      background-position: center;
-    }
-    .form-bg {
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 1rem;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Voter | Voting App</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css" integrity="sha512-Txe7VVgFOU1xqH+e9xN2ZAf0jC+BB+/vA3+B5UZgsc7+XyzkR6w95fH6Tbir3YtC2XM9K7bZHfQ4A4u5Wb7GuQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script defer src="script.js"></script>
 </head>
-<body class="text-gray-900 min-h-screen">
-
-  <!-- Navbar -->
-  <nav class="bg-white/90 p-4 shadow-md flex justify-between items-center">
-    <div class="text-xl font-bold">Voting App</div>
-    <div class="space-x-6 text-blue-600 text-lg">
-      <a href="index.html"><i class="fas fa-user-plus"></i> Register</a>
-      <a href="vote.html"><i class="fas fa-vote-yea"></i> Vote</a>
-      <a href="search.html"><i class="fas fa-search"></i> Search</a>
-      <a href="admin.html"><i class="fas fa-chart-bar"></i> Admin</a>
+<body class="page">
+  <header class="site-header">
+    <div class="navbar container">
+      <a class="brand" href="index.html">Voting App</a>
+      <nav class="nav-links">
+        <a href="index.html">Register</a>
+        <a href="vote.html">Vote</a>
+        <a href="search.html" class="active">Search</a>
+        <a href="admin-login.html">Admin</a>
+        <a href="contact.html">Contact</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- Search Form -->
-  <div class="max-w-xl mx-auto mt-10 p-8 form-bg">
-    <h2 class="text-2xl font-semibold mb-6 text-center">Search Voter</h2>
-    <form id="searchForm" class="space-y-4">
-      <input name="query" placeholder="Enter Name, Aadhaar, or Voter ID" class="w-full p-2 border rounded" required />
-      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
-        Search
-      </button>
-    </form>
+  <main class="container">
+    <section class="section">
+      <div class="form-card">
+        <span class="tag"><i class="fas fa-search"></i> Voter verification</span>
+        <h1 class="section-title">Find registered voters instantly.</h1>
+        <p class="small-text">Search by name, Aadhaar, or voter ID to verify registration status and ballot eligibility.</p>
+        <form id="searchForm" class="form-field">
+          <input name="query" placeholder="Search by name, Aadhaar, or voter ID" required>
+          <button type="submit" class="primary">Search</button>
+        </form>
+        <div id="searchResults"></div>
+      </div>
+    </section>
+  </main>
 
-    <div id="result" class="mt-4 text-sm"></div>
-  </div>
-
-  <script>
-    document.getElementById('searchForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const q = e.target.query.value;
-      document.getElementById('result').innerText = `Searching for: ${q} (functionality to be added in backend)`;
-    });
-  </script>
+  <footer>
+    <div class="footer-inner container">
+      <p>© 2026 Voting App. Built for local election transparency.</p>
+      <div>
+        <a href="privacy.html">Privacy</a>
+        <span>•</span>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

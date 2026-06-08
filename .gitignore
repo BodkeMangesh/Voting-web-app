@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+/public/server/contacts.json
+/public/server/users.json
+/public/server/data/feedback.json
+/public/server/data/voters.json
+npm-debug.log*

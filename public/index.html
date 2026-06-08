@@ -2,81 +2,120 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Voting App - Register</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <style>
-    body {
-      background-image: url('https://images.unsplash.com/photo-1581093588401-5fe99f68f3e7');
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-    .form-bg {
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 1rem;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voting App — Register Voters & Manage Elections</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css" integrity="sha512-Txe7VVgFOU1xqH+e9xN2ZAf0jC+BB+/vA3+B5UZgsc7+XyzkR6w95fH6Tbir3YtC2XM9K7bZHfQ4A4u5Wb7GuQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script defer src="script.js"></script>
 </head>
-<body class="text-gray-900 min-h-screen">
-
-  <!-- 🔷 Navbar -->
-  <nav class="bg-white/90 p-4 shadow-md flex justify-between items-center">
-    <div class="text-xl font-bold">Voting App</div>
-    <div class="space-x-6 text-blue-600 text-lg">
-      <a href="index.html" class="hover:text-blue-800"><i class="fas fa-user-plus"></i> Register</a>
-      <a href="vote.html" class="hover:text-blue-800"><i class="fas fa-vote-yea"></i> Vote</a>
-      <a href="search.html" class="hover:text-blue-800"><i class="fas fa-search"></i> Search</a>
-      <a href="admin.html" class="hover:text-blue-800"><i class="fas fa-chart-bar"></i> Admin</a>
-      <a href="feedback.html" class="hover:text-blue-800"><i class="fas fa-comments"></i> Feedback</a>
-
+<body class="page">
+  <header class="site-header">
+    <div class="navbar container">
+      <a class="brand" href="index.html">Voting App</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Register</a>
+        <a href="vote.html">Vote</a>
+        <a href="search.html">Search</a>
+        <a href="admin-login.html">Admin</a>
+        <a href="contact.html">Contact</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
     </div>
-    <div class="text-blue-600 text-lg">
-      <a href="login.html" class="hover:text-blue-800"><i class="fas fa-sign-in-alt"></i> Login</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="tag"><i class="fas fa-check-circle"></i> Secure community voting</span>
+        <h1>Register voters quickly and run transparent local elections.</h1>
+        <p>Trusted voting management for village councils, school elections, homeowner associations, and community ballots.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#register">Register Now</a>
+          <a class="btn-secondary" href="vote.html">Cast a Vote</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid grid-2">
+        <div class="form-card" id="register">
+          <h2 class="section-title">Voter Registration</h2>
+          <p class="small-text">Collect verified voter details, generate unique voter IDs, and track eligibility automatically.</p>
+          <div id="formMessage"></div>
+          <form id="registerForm" class="form-field">
+            <input name="name" placeholder="Full Name" required>
+            <input name="surname" placeholder="Surname">
+            <input name="age" type="number" placeholder="Age" required>
+            <select name="gender" required>
+              <option value="">Select Gender</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+            </select>
+            <input name="district" placeholder="District" required>
+            <input name="aadhaar" placeholder="Aadhaar Number" required>
+            <input name="mobile" placeholder="Mobile Number" required>
+            <button type="submit" class="primary">Register voter</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Why this system matters</h2>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="icon"><i class="fas fa-shield-alt"></i></div>
+              <div>
+                <h3>Verified registration</h3>
+                <p>Register only eligible voters and generate a trusted voter ID automatically.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon"><i class="fas fa-chart-line"></i></div>
+              <div>
+                <h3>Election analytics</h3>
+                <p>Track registration totals, district counts, and senior voter participation.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon"><i class="fas fa-users"></i></div>
+              <div>
+                <h3>Community trust</h3>
+                <p>Make local voting easier with clear processes and public-facing information.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Candidates & voting categories</h2>
+      <div class="grid grid-3">
+        <article class="candidate-card">
+          <h3>Candidate A</h3>
+          <p>Experienced community leader focused on education, healthcare, and secure elections.</p>
+        </article>
+        <article class="candidate-card">
+          <h3>Candidate B</h3>
+          <p>Progressive candidate promising transparent governance and civic participation.</p>
+        </article>
+        <article class="candidate-card">
+          <h3>Candidate C</h3>
+          <p>Independent voice with a platform for youth development and economic opportunity.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner container">
+      <p>© 2026 Voting App. Designed for community and local governance.</p>
+      <div>
+        <a href="privacy.html">Privacy</a>
+        <span>•</span>
+        <a href="terms.html">Terms</a>
+      </div>
     </div>
-</nav>
-  <!-- 📝 Registration Form -->
-  <div class="max-w-2xl mx-auto mt-10 p-8 form-bg">
-    <h2 class="text-2xl font-semibold mb-6 text-center">Voter Registration</h2>
-    <form id="voterForm" class="space-y-4">
-        <form action="register-success.html" method="POST" class="space-y-4">
-      <input name="name" placeholder="Name" class="w-full p-2 border rounded" required />
-      <input name="surname" placeholder="Surname" class="w-full p-2 border rounded" />
-      <input name="age" type="number" placeholder="Age" class="w-full p-2 border rounded" required />
-      <input name="gender" placeholder="Gender" class="w-full p-2 border rounded" />
-      <input name="district" placeholder="District" class="w-full p-2 border rounded" />
-      <input name="aadhaar" placeholder="Aadhaar Number (12 digits)" class="w-full p-2 border rounded" />
-      <input name="mobile" placeholder="Mobile Number" class="w-full p-2 border rounded" />
-      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
-        Register
-      </button>
-    </form>
-  </div>
-
-  <script src="script.js"></script>
-    <!-- your content here -->
- <script>
-    document.getElementById('voterForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      alert("Registration successful! Redirecting to success page.");
-      window.location.href = "registration-success.html";
-    });
-  </script>
-
-  <!-- Footer -->
-  <footer class="bg-white/90 p-4 mt-10">
-    <div class="text-center">
-      <p class="text-sm text-gray-600">© 2025 Voting App. All rights reserved.</p>
-      <a href="index.html" class="active"> Home</a> |
-      <a href="contact.html"> Contact</a> |
-      <a href="feedback.html"> Feedback</a> |
-      <a href="login.html"> Login</a>
-    </div>
-  </footer> 
-
-</body>
-</html>
-
+  </footer>
 </body>
 </html>

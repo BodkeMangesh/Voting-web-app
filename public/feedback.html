@@ -2,152 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Feedback - Voting App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback | Voting App</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css" integrity="sha512-Txe7VVgFOU1xqH+e9xN2ZAf0jC+BB+/vA3+B5UZgsc7+XyzkR6w95fH6Tbir3YtC2XM9K7bZHfQ4A4u5Wb7GuQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script defer src="script.js"></script>
 </head>
-<body>
-  <nav>
-    <ul>
-      <li><a href="index.html">🏠 Home</a></li>
-      <li><a href="contact.html">📞 Contact</a></li>
-      <li><a href="feedback.html">📝 Feedback</a></li>
-      <li><a href="login.html">🔐 Login</a></li>
-    </ul>
-  </nav>
+<body class="page">
+  <header class="site-header">
+    <div class="navbar container">
+      <a class="brand" href="index.html">Voting App</a>
+      <nav class="nav-links">
+        <a href="index.html">Register</a>
+        <a href="vote.html">Vote</a>
+        <a href="search.html">Search</a>
+        <a href="admin-login.html">Admin</a>
+        <a href="contact.html">Contact</a>
+        <a href="feedback.html" class="active">Feedback</a>
+      </nav>
+    </div>
+  </header>
 
-  <div class="contact-container">
-    <h2>Give Your Feedback</h2>
-    <form id="feedbackForm">
-      <input type="text" id="name" placeholder="Your Name" required>
-      <input type="email" id="email" placeholder="Your Email" required>
-      <textarea id="message" placeholder="Your Feedback" rows="5" required></textarea>
-      <button type="submit">Submit Feedback</button>
-    </form>
-    <p id="status"></p>
-  </div>
-    <style>
-        body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 20px;
-        }
-        nav {
-        background-color: #333;
-        color: white;
-        padding: 10px;
-        }
-        nav ul {
-        list-style-type: none;
-        padding: 0;
-        }
-        nav ul li {
-        display: inline;
-        margin-right: 15px;
-        }
-        nav ul li a {
-        color: white;
-        text-decoration: none;
-        }
-        .contact-container {
-        max-width: 600px;
-        margin: auto;
-        background: white;
-        padding: 20px;
-        border-radius: 5px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .contact-container h2 {
-        text-align: center;
-        }
-        .contact-container form input,
-        .contact-container form textarea {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 10px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-        }
-        .contact-container form button {
-        width: 100%;
-        padding: 10px;
-        background-color: #28a745;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        }
-        .contact-container form button:hover {
-        background-color: #218838;
-        }   
-        #status {
-        text-align: center;
-        margin-top: 20px;
-        }
-    </style>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" /> 
-    <style>
-        body {
-            background-image: url('https://images.unsplash.com/photo-1590608897129-79fdb5a4a3f3');
-            background-size: cover;
-            background-position: center;
-        }
-        .contact-container {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 1.5rem;
-            border-radius: 1rem;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-        .contact-container h2 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        .contact-container form input,
-        .contact-container form textarea {
-            margin-bottom: 1rem;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 0.5rem;
-        }   
-        .contact-container form button {
-            padding: 0.75rem;
-            background: #35424a;
-            color: #ffffff;
-            border: none;
-            border-radius: 0.5rem;
-            cursor: pointer;
-        }
-        .contact-container form button:hover {
-            background: #45a049;
-        }
-        #status {
-            margin-top: 1rem;
-            color: green;
-        }
-    </style>
-  <script>
-    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
+  <main class="container">
+    <section class="section">
+      <div class="form-card">
+        <span class="tag"><i class="fas fa-comments"></i> Your feedback matters</span>
+        <h1 class="section-title">Share your experience.</h1>
+        <p class="small-text">Tell us how the voting process can be improved for your community.</p>
+        <div id="feedbackMessage"></div>
+        <form id="feedbackForm" class="form-field">
+          <input name="name" placeholder="Your Name" required>
+          <input name="email" type="email" placeholder="Your Email" required>
+          <textarea name="message" rows="5" placeholder="Your feedback" required></textarea>
+          <button type="submit" class="primary">Submit feedback</button>
+        </form>
+      </div>
+    </section>
+  </main>
 
-      const data = {
-        name: document.getElementById("name").value,
-        email: document.getElementById("email").value,
-        message: document.getElementById("message").value
-      };
-
-      const res = await fetch("/feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-
-      const result = await res.json();
-      document.getElementById("status").innerText = result.message;
-      document.getElementById("feedbackForm").reset();
-    });
-  </script>
-
+  <footer>
+    <div class="footer-inner container">
+      <p>© 2026 Voting App. Listening to users improves every election.</p>
+      <div>
+        <a href="privacy.html">Privacy</a>
+        <span>•</span>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

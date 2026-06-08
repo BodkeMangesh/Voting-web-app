@@ -4,105 +4,165 @@ const path = require('path');
 
 const app = express();
 const PORT = 3000;
-const DATA_FILE = path.join(__dirname, 'data', 'voters.json');
-const FEEDBACK_FILE = path.join(__dirname, 'data', 'feedback.json');
-app.use(express.static('public'));        // Serve frontend
-app.use(express.json());                  // Accept JSON requests
+const publicDir = path.join(__dirname, '..');
+const DATA_DIR = path.join(__dirname, 'data');
+const DATA_FILE = path.join(DATA_DIR, 'voters.json');
+const FEEDBACK_FILE = path.join(DATA_DIR, 'feedback.json');
+const CONTACT_FILE = path.join(__dirname, 'contacts.json');
+const USERS_FILE = path.join(__dirname, 'users.json');
+const ADMIN_TOKEN = 'admin-secret-token';
 
-// Ensure data folder exists
-fs.ensureFileSync(DATA_FILE);
-fs.ensureFileSync(FEEDBACK_FILE);
+const CANDIDATES = ['Candidate A', 'Candidate B', 'Candidate C'];
 
-// ==============================
-// ✅ Register Voter (POST)
-// ==============================
-app.post('/api/register', async (req, res) => {
-  const voter = req.body;
+app.use(express.json());
+app.use(express.static(publicDir));
 
-  // Basic validation
-  if (!voter.name || !voter.age || !voter.aadhaar || !voter.mobile) {
-    return res.status(400).json({ error: "Missing required fields." });
+function ensureJsonFile(filePath, defaultValue) {
+  try {
+    if (!fs.existsSync(filePath)) {
+      fs.outputJsonSync(filePath, defaultValue, { spaces: 2 });
+      return;
+    }
+    const raw = fs.readFileSync(filePath, 'utf8').trim();
+    if (!raw) {
+      fs.outputJsonSync(filePath, defaultValue, { spaces: 2 });
+      return;
+    }
+    JSON.parse(raw);
+  } catch (error) {
+    fs.outputJsonSync(filePath, defaultValue, { spaces: 2 });
   }
+}
 
-  voter.voterId = "VTR" + Math.floor(Math.random() * 10000);
-  voter.dateTime = new Date().toLocaleString();
-  voter.isEligible = parseInt(voter.age) >= 18;
-  voter.isSenior = parseInt(voter.age) >= 60;
+ensureJsonFile(DATA_FILE, []);
+ensureJsonFile(FEEDBACK_FILE, []);
+ensureJsonFile(CONTACT_FILE, []);
+ensureJsonFile(USERS_FILE, [
+  { username: 'admin', password: 'admin123', role: 'admin' }
+]);
 
-  let voters = [];
-  if (fs.existsSync(DATA_FILE)) {
-    voters = JSON.parse(fs.readFileSync(DATA_FILE));
-  }
+function readJson(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
 
-  voters.push(voter);
-  fs.writeFileSync(DATA_FILE, JSON.stringify(voters, null, 2));
+function writeJson(filePath, data) {
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+}
 
-  res.json({ status: "success", voterId: voter.voterId });
+app.get('/api/candidates', (req, res) => {
+  res.json(CANDIDATES);
 });
 
-// ==============================
-// ✅ Cast Vote (POST)
-// ==============================
-app.post('/api/vote', async (req, res) => {
+app.post('/api/register', (req, res) => {
+  const voter = req.body;
+  const required = ['name', 'age', 'aadhaar', 'mobile', 'district', 'gender'];
+  const missing = required.filter(field => !voter[field] || String(voter[field]).trim() === '');
+  if (missing.length) {
+    return res.status(400).json({ error: `Missing fields: ${missing.join(', ')}` });
+  }
+
+  const voters = readJson(DATA_FILE);
+  const voterId = `VTR${String(voters.length + 1).padStart(5, '0')}`;
+  const stored = {
+    ...voter,
+    voterId,
+    dateTime: new Date().toISOString(),
+    isEligible: Number(voter.age) >= 18,
+    isSenior: Number(voter.age) >= 60,
+    hasVoted: false,
+    votedFor: null,
+    voteTime: null
+  };
+
+  voters.push(stored);
+  writeJson(DATA_FILE, voters);
+  res.json({ status: 'success', voterId });
+});
+
+app.post('/api/vote', (req, res) => {
   const { voterId, candidate } = req.body;
   if (!voterId || !candidate) {
-    return res.status(400).json({ error: "Voter ID and candidate required." });
+    return res.status(400).json({ error: 'Voter ID and candidate are required.' });
   }
 
-  let voters = JSON.parse(fs.readFileSync(DATA_FILE));
-  const index = voters.findIndex(v => v.voterId === voterId);
+  const voters = readJson(DATA_FILE);
+  const voter = voters.find(v => v.voterId === voterId);
+  if (!voter) {
+    return res.status(404).json({ error: 'Voter record not found.' });
+  }
+  if (!voter.isEligible) {
+    return res.status(403).json({ error: 'Voter is not eligible to vote.' });
+  }
+  if (voter.hasVoted) {
+    return res.status(400).json({ error: 'This voter has already voted.' });
+  }
+  if (!CANDIDATES.includes(candidate)) {
+    return res.status(400).json({ error: 'Invalid candidate selected.' });
+  }
 
-  if (index === -1) return res.status(404).json({ error: "Voter not found" });
-  if (voters[index].hasVoted) return res.status(400).json({ error: "Already voted" });
+  voter.hasVoted = true;
+  voter.votedFor = candidate;
+  voter.voteTime = new Date().toISOString();
+  writeJson(DATA_FILE, voters);
 
-  voters[index].hasVoted = true;
-  voters[index].votedFor = candidate;
-  voters[index].voteTime = new Date().toLocaleString();
-
-  fs.writeFileSync(DATA_FILE, JSON.stringify(voters, null, 2));
-  res.json({ status: "success", message: "Vote recorded" });
+  res.json({ status: 'success', message: 'Vote recorded successfully.' });
 });
 
-// ==============================
-// ✅ Search Voter (GET)
-// ==============================
-app.get('/api/search', async (req, res) => {
-  const query = req.query.q?.toLowerCase();
+app.get('/api/search', (req, res) => {
+  const query = String(req.query.q || '').trim().toLowerCase();
   if (!query) return res.json([]);
 
-  const voters = JSON.parse(fs.readFileSync(DATA_FILE));
+  const voters = readJson(DATA_FILE);
   const result = voters.filter(v =>
-    v.name?.toLowerCase().includes(query) ||
-    v.aadhaar?.includes(query) ||
-    v.voterId?.toLowerCase().includes(query)
+    String(v.name || '').toLowerCase().includes(query) ||
+    String(v.surname || '').toLowerCase().includes(query) ||
+    String(v.aadhaar || '').includes(query) ||
+    String(v.voterId || '').toLowerCase().includes(query)
   );
-
   res.json(result);
 });
 
-// ==============================
-// ✅ Admin Dashboard Summary
-// ==============================
-
-
-app.get('/summary', (req, res) => {
-  const token = req.headers.authorization;
-
-  if (token !== 'Bearer secret-admin-key') {
-    return res.status(403).json({ error: 'Access denied' });
+app.post('/api/contact', (req, res) => {
+  const { name, email, message } = req.body;
+  if (!name || !email || !message) {
+    return res.status(400).json({ error: 'All contact fields are required.' });
   }
 
-  const total = voters.length;
-  const districtCount = {};
-  voters.forEach(v => {
-    districtCount[v.district] = (districtCount[v.district] || 0) + 1;
-  });
-  res.json({ totalVoters: total, districtCount });
+  const contacts = readJson(CONTACT_FILE);
+  contacts.push({ name, email, message, date: new Date().toISOString() });
+  writeJson(CONTACT_FILE, contacts);
+
+  res.json({ success: true, message: 'Thank you for reaching out. We will contact you soon.' });
 });
 
+app.post('/api/feedback', (req, res) => {
+  const { name, email, message } = req.body;
+  if (!name || !message) {
+    return res.status(400).json({ success: false, message: 'Please provide your name and feedback.' });
+  }
+
+  const feedbacks = readJson(FEEDBACK_FILE);
+  feedbacks.push({ name, email: email || null, message, date: new Date().toISOString() });
+  writeJson(FEEDBACK_FILE, feedbacks);
+
+  res.json({ success: true, message: 'Thank you for your feedback!' });
+});
+
+app.post('/api/admin/login', (req, res) => {
+  const { username, password } = req.body;
+  const users = readJson(USERS_FILE);
+  const user = users.find(u => u.username === username && u.password === password && u.role === 'admin');
+  if (!user) return res.status(401).json({ success: false, message: 'Invalid admin credentials.' });
+  res.json({ success: true, token: ADMIN_TOKEN, message: 'Admin login successful.' });
+});
 
 app.get('/api/admin/summary', (req, res) => {
-  const voters = JSON.parse(fs.readFileSync(DATA_FILE));
+  const auth = String(req.headers.authorization || '');
+  if (auth !== `Bearer ${ADMIN_TOKEN}`) {
+    return res.status(403).json({ error: 'Unauthorized access.' });
+  }
+
+  const voters = readJson(DATA_FILE);
   const summary = {
     total: voters.length,
     eligible: voters.filter(v => v.isEligible).length,
@@ -110,108 +170,22 @@ app.get('/api/admin/summary', (req, res) => {
     districts: {}
   };
 
-  for (const v of voters) {
-    const d = v.district?.trim();
-    if (!d) continue;
-    summary.districts[d] = (summary.districts[d] || 0) + 1;
-  }
+  voters.forEach(v => {
+    const district = String(v.district || 'Unknown').trim();
+    summary.districts[district] = (summary.districts[district] || 0) + 1;
+  });
 
   res.json(summary);
 });
 
-app.use(express.static(__dirname));
-app.use(express.json());
+app.get('/api/summary', (req, res) => {
+  const voters = readJson(DATA_FILE);
+  const votes = voters.filter(v => v.hasVoted).length;
+  const voteCounts = CANDIDATES.reduce((acc, name) => ({ ...acc, [name]: voters.filter(v => v.votedFor === name).length }), {});
 
-// Submit Contact Form
-app.post("/submit-contact", (req, res) => {
-  const { name, email, message } = req.body;
-
-  const newEntry = {
-    name,
-    email,
-    message,
-    date: new Date().toLocaleString()
-  };
-
-  const filePath = path.join(__dirname, "contacts.json");
-
-  let existing = [];
-  if (fs.existsSync(filePath)) {
-    existing = JSON.parse(fs.readFileSync(filePath));
-  }
-
-  existing.push(newEntry);
-  fs.writeFileSync(filePath, JSON.stringify(existing, null, 2));
-
-  res.json({ message: "Thank you for contacting us!" });
+  res.json({ totalVoters: voters.length, votes, voteCounts });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
-
-// Login System
-const USERS_FILE = path.join(__dirname, "users.json");
-
-app.post("/login", (req, res) => {
-  const { username, password } = req.body;
-
-  if (!fs.existsSync(USERS_FILE)) {
-    return res.json({ success: false, message: "User data missing." });
-  }
-
-  const users = JSON.parse(fs.readFileSync(USERS_FILE));
-
-  const user = users.find(u => u.username === username && u.password === password);
-
-  if (user) {
-    res.json({ success: true, message: "Login successful!" });
-  } else {
-    res.json({ success: false, message: "Invalid credentials!" });
-  }
-});
-// Admin Login
-app.post("/admin-login", (req, res) => {
-  const { username, password } = req.body;
-
-  if (username === "admin" && password === "admin123") {
-    res.json({ success: true, message: "Admin login successful!" });
-  } else {
-    res.json({ success: false, message: "Invalid admin credentials!" });
-  }
-});
-// Feedback System
-app.post("/feedback", (req, res) => {
-  const feedback = req.body;
-
-  let feedbacks = [];
-  if (fs.existsSync(FEEDBACK_FILE)) {
-    feedbacks = JSON.parse(fs.readFileSync(FEEDBACK_FILE));
-  }
-  if (!feedback.name || !feedback.message) {
-    return res.status(400).json({ success: false, message: "Name and message are required." });
-  }
-
-  feedbacks.push({
-    ...feedback,
-    date: new Date().toLocaleString()
-  });
-
-  fs.writeFileSync(FEEDBACK_FILE, JSON.stringify(feedbacks, null, 2));
-  res.json({ success: true, message: "Thank you for your feedback!" });
-});
-
-app.post("/register", (req, res) => {
-  // your registration logic here
-
-  // If successful:
-  res.redirect("/register-success.html");
-});
-
-
-// ==============================
-// ✅ Start Server
-// ==============================
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
